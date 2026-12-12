@@ -4,8 +4,16 @@ Project instructions for Claude Code. This repo is **public**: keep personal or 
 
 ## Repo
 - `decision_tree_example.py`: two decision-tree examples, from scratch and with scikit-learn (iris dataset).
-- Run it with `python3 decision_tree_example.py`. Needs `scikit-learn`. The `graphviz` visualisation step is optional.
-- No tests and no build step yet. When you add code, add a runnable check and report its output.
+- Dependencies come in three tiers:
+  - `requirements.txt`: runtime (scikit-learn, graphviz). The system `dot` binary comes from `apt-get install graphviz`.
+  - `requirements-dev.txt`: adds pytest and ruff.
+  - `requirements-research.txt`: optional (matplotlib, statsmodels, lifelines, biopython, anthropic).
+- Install: `pip install -r requirements-dev.txt`.
+- Run: `python3 decision_tree_example.py`. Without scikit-learn, Example 2 prints a note and the script still exits 0. Don't read exit 0 as success.
+- Test: `python3 -m pytest -q`. The tests fail if Example 2 is skipped.
+- Lint: `ruff check .`
+- When you add code, add a test and report its output.
+- If lifelines fails while building `autograd-gamma`, run `pip install --use-pep517 autograd-gamma` first. The old system setuptools breaks the legacy build.
 
 ## Working rules
 - Answer the core request first. Dense and structured, no filler, no greetings or sign-offs.
