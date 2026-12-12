@@ -1,0 +1,8 @@
+# Optional research stack (not needed by the repo code)
+-r requirements.txt
+matplotlib>=3.9      # plotting
+statsmodels>=0.14    # regression, hypothesis tests
+lifelines>=0.29      # survival analysis (Kaplan-Meier, Cox PH) for oncology data
+biopython>=1.84      # PubMed/Entrez access, sequence tools
+anthropic>=0.40      # Claude API for agent pipelines
+# If lifelines fails building autograd-gamma: pip install --use-pep517 autograd-gamma
